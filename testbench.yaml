@@ -1,0 +1,34 @@
+# Demo MCP server for laravel-keycloak-mcp (see docs/demo.md).
+#   composer serve   → http://localhost:8000/mcp/orders
+laravel: '@testbench'
+
+providers:
+  - Laravel\Mcp\Server\McpServiceProvider
+  - NicoDeBoer\Keycloak\KeycloakServiceProvider
+  - NicoDeBoer\KeycloakMcp\KeycloakMcpServiceProvider
+  - Workbench\App\Providers\WorkbenchServiceProvider
+
+env:
+  APP_NAME: "Orders MCP demo"
+  APP_ENV: local
+  APP_DEBUG: true
+  APP_URL: http://localhost:8000
+  APP_KEY: "base64:ZGVtby1vbmx5LWtleS1uZXZlci11c2UtaW4tcHJvZCE="
+  CACHE_STORE: file
+  SESSION_DRIVER: file
+  KEYCLOAK_BASE_URL: http://localhost:8080
+  KEYCLOAK_REALM: demo
+  KEYCLOAK_CLIENT_ID: orders-mcp
+  KEYCLOAK_CLIENT_SECRET: demo-secret
+  KEYCLOAK_USER_MODE: stateless
+  KEYCLOAK_MCP_RESOURCE_NAME: "Orders (demo)"
+
+workbench:
+  start: '/'
+  install: false
+  health: false
+  discovers:
+    web: false
+    api: false
+    commands: false
+    views: false

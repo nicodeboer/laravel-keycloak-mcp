@@ -1,0 +1,66 @@
+{
+    "name": "nicodeboer/laravel-keycloak-mcp",
+    "description": "Secure Laravel MCP servers with Keycloak: OAuth 2.1 protected resource metadata, audience binding, per-tool scopes, roles and organizations, step-up authorization and token exchange for downstream APIs.",
+    "keywords": [
+        "laravel",
+        "keycloak",
+        "mcp",
+        "model-context-protocol",
+        "oauth2",
+        "ai",
+        "agents"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Nico de Boer",
+            "homepage": "https://github.com/nicodeboer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/routing": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "laravel/mcp": "^1.3",
+        "nicodeboer/laravel-keycloak": "^0.1"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "NicoDeBoer\\KeycloakMcp\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "NicoDeBoer\\KeycloakMcp\\Tests\\": "tests/",
+            "Workbench\\App\\": "workbench/app/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "NicoDeBoer\\KeycloakMcp\\KeycloakMcpServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/testbench serve --host=0.0.0.0 --port=8000 --ansi"
+        ],
+        "demo:setup": "@php vendor/bin/testbench demo:setup-keycloak --ansi",
+        "demo:check": "@php vendor/bin/testbench keycloak-mcp:check --ansi"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
